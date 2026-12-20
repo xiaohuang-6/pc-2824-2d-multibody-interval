@@ -1,0 +1,20 @@
+{
+  "pc": "PC-2824",
+  "short": "2d-multibody-interval",
+  "title_line": "Rigorous flint.arb proof of L_{gamma,2} > max(L^{(1)}_{gamma,2}, L^{cl}_{gamma,2}) on [1.148, 1.165417] (458x wider than #2683, 5805x wider than #776)",
+  "claim": "partial result",
+  "open_part": "Explicit certified lower bounds showing strict multi-body separation L_{gamma,2} > max(L^{(1)}_{gamma,2}, L^{cl}_{gamma,2}) across [1.148, 1.165417], extending certified coverage into the sub-critical regime gamma < gamma_{1 cap sc}(2) ~ 1.165378 (exact sharp values of L_{gamma,2}, (1, 1.148), and (1.165417, 3/2) remain open).",
+  "prior_issues": [
+    "#776 (PC-3299, accepted: [1.165400, 1.165403], L_{1.1654,2} > 1.00000633 L^{cl}_{1.1654,2})",
+    "#2683 (open review of #776: [1.165379, 1.165417], L_{1.1654,2} > 1.00000656 L^{cl}_{1.1654,2})"
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2010.02981v2",
+    "https://arxiv.org/abs/2109.05984v2",
+    "https://arxiv.org/abs/2007.09326v1",
+    "https://arxiv.org/abs/2609.10478v2",
+    "https://arxiv.org/abs/2611.21347v1",
+    "https://doi.org/10.1007/BF00251502",
+    "https://doi.org/10.1137/130932132"
+  ]
+}
