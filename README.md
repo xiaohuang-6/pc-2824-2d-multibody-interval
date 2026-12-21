@@ -6,7 +6,7 @@
 
 Using eight explicit rational $D_6$-symmetric triangular-lattice trigonometric potentials (`witnesses.json`) and a standalone `python-flint` (`arb`) interval-arithmetic verifier (`verify.py`), we rigorously prove that for every moment exponent $\gamma \in [1.148, 1.165417]$,
 $$L_{\gamma,2} > \max\!\bigl\{L^{(1)}_{\gamma,2},\; L^{\mathrm{cl}}_{\gamma,2}\bigr\},$$
-with global certified log-gaps $\log(L_{\gamma,2}/L^{(1)}_{\gamma,2}) \ge 0.000000223634$ and $\log(L_{\gamma,2}/L^{\mathrm{cl}}_{\gamma,2}) \ge 0.000000031560$ across all 22 half-intervals (and $L^{(1)}_{\gamma,2} < L^{\mathrm{cl}}_{\gamma,2} < L_{\gamma,2}$ on $[1.165379, 1.165417]$). The certified interval width is $0.017417$, which is $458\times$ wider than the reviewed extension $[1.165379, 1.165417]$ in `#2683` and $5{,}805\times$ wider than the accepted interval $[1.165400, 1.165403]$ in `#776` (PC-3299), and provides explicit quantitative lower bounds inside the sub-critical regime $\gamma < \gamma_{1\cap\mathrm{sc}}(2) \approx 1.165378$.
+with global certified log-gaps $\log(L_{\gamma,2}/L^{(1)}_{\gamma,2}) \ge 0.000000223639$ and $\log(L_{\gamma,2}/L^{\mathrm{cl}}_{\gamma,2}) \ge 0.000000031562$ across all 22 half-intervals (and $L^{(1)}_{\gamma,2} < L^{\mathrm{cl}}_{\gamma,2} < L_{\gamma,2}$ on $[1.165379, 1.165417]$). The certified interval width is $0.017417$, which is $458\times$ wider than the reviewed extension $[1.165379, 1.165417]$ in `#2683` and $5{,}805\times$ wider than the accepted interval $[1.165400, 1.165403]$ in `#776` (PC-3299), and provides explicit quantitative lower bounds inside the sub-critical regime $\gamma < \gamma_{1\cap\mathrm{sc}}(2) \approx 1.165378$.
 
 ## Exact Scope & Limitations
 
@@ -27,7 +27,7 @@ Requires Python 3 and `python-flint` (no other external dependencies; refuses `-
 sh verify.sh
 ```
 
-(Equivalently, `python3 -B verify.py`; `verify.sh` strips only nondeterministic per-line `(Xs)` and `"elapsed_sec"` wall-clock fields so repeated runs match `check_output.txt` byte-for-byte. Reference runtime is ~`691–695s`, exit `0`, ending with `SUMMARY_JSON: {"status": "PASS", ...}`.)
+(Equivalently, `python3 -B verify.py`; `verify.sh` strips only nondeterministic per-line `(Xs)` and `"elapsed_sec"` wall-clock fields so repeated runs match `check_output.txt` byte-for-byte. Reference runtime is ~`663s`, exit `0`, ending with `SUMMARY_JSON: {"status": "PASS", ...}`.)
 
 ## Files
 
@@ -43,6 +43,6 @@ sh verify.sh
 
 Run `sh verify.sh` in this directory. The recorded output is in [check_output.txt](check_output.txt). The derivation is in [proof.md](proof.md) and the research summary in [log.md](log.md).
 
-[Timestamped research trajectory](trace/events.jsonl) includes the recoverable research tool calls, their outputs and final verification. Each row is one pair. Timestamps are in UTC. Earlier screening results need not be part of the proof. Event names beginning with A refer to Antigravity and C to Codex. The last row records a fresh run of the packaged check. Failed attempts are retained where logged. The source harness may have truncated output. External works may be represented by their locators. Private conversation, internal reasoning, unrelated operations, local identifiers and access details are excluded or redacted. Historical commands depend on session state and should not be executed.
+[Timestamped research trajectory](trace/events.jsonl) includes the recoverable research tool calls, their outputs and final verification from the initial submission (preserved untouched), and [revision-1 trajectory](trace/revision_1_events.jsonl) records the revision-1 primary-source verification (`arXiv:2109.05984v2`, Crossref DOIs), `verify.py` Fourier triangle strip-modulus repair, `proof.md` Lemma 1(2) and Lemma 4 corrections, and fresh re-verification. Each row is one pair. Timestamps are in UTC. Earlier screening results need not be part of the proof. Event names beginning with A refer to Antigravity and C to Codex. The last row records a fresh run of the packaged check. Failed attempts are retained where logged. The source harness may have truncated output. External works may be represented by their locators. Private conversation, internal reasoning, unrelated operations, local identifiers and access details are excluded or redacted. Historical commands depend on session state and should not be executed.
 
 Original text and data are offered under CC BY 4.0 and original code under Apache-2.0. External sources remain subject to their own terms.

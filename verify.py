@@ -76,9 +76,11 @@ def add_err(x, r):
     return x + arb(0, arb(r).upper())
 
 def arb_max_ub(a, b):
+    assert a.is_finite() and b.is_finite(), f"Non-finite arb in arb_max_ub: {a}, {b}"
     return a if a.upper() >= b.upper() else b
 
 def arb_min_lb(a, b):
+    assert a.is_finite() and b.is_finite(), f"Non-finite arb in arb_min_lb: {a}, {b}"
     return a if a.lower() <= b.lower() else b
 
 def _arb_exact_frac(a):
@@ -448,6 +450,7 @@ def build_potential_terms(witness):
         if (a, b) in used:
             continue
         assert raw_terms[(-a, -b)] == raw_terms[(a, b)]
+        assert raw_terms[(b, a)] == raw_terms[(a, b)]
         used.add((a, b))
         used.add((-a, -b))
         paired.append((a, b, arb(2) * c))
@@ -455,18 +458,22 @@ def build_potential_terms(witness):
 
 def certify_strip_positivity_and_max(c0, paired, a_strip, pi):
     """Prove Re V(u + i*y, v) > 0 for all (u, v) in [0,1]^2 and |y| <= a_strip,
-    and return V_max >= sup_{(u,v) in [0,1]^2, y = +-a_strip} |V(u + i*y, v)|.
+    and return a rigorous finite upper bound V_max >= sup_{(u,v) in R^2, |y| <= a_strip} |V(u + i*y, v)|.
 
-    Groups terms by m = |a| (at most 10 modes instead of ~126):
-      Re V(u + i*y, v) = A_0(v) + sum_{m>=1} cosh(2pi m y) (A_m(v) cos(2pi m u) + B_m(v) sin(2pi m u))
-      Im V(u + i*y, v) =        - sum_{m>=1} sinh(2pi m y) (-A_m(v) sin(2pi m u) + B_m(v) cos(2pi m u))
-    By V(1-u, 1-v) = V(u, v) and evenness of cosh, checking (u, v, y) in [0,1] x [0,1/2] x [0,a_strip]
-    covers all of [0,1]^2 x [-a_strip, a_strip]. By V(u, v) = V(v, u) (asserted in orbit_members),
-    the identical bounds hold for Im v in [-a_strip, a_strip]."""
+    Positivity groups terms by m = |a| (at most 10 modes instead of ~126):
+      Re V(u + i*y, v) = A_0(v) + sum_{m>=1} cosh(2pi m y) (A_m(v) cos(2pi m u) + B_m(v) sin(2pi m u)).
+    By V(1-u, 1-v) = V(u, v), conjugation symmetry, and evenness of cosh, checking
+    (u, v, y) in [0,1] x [0,1/2] x [0,a_strip] covers all of [0,1]^2 x [-a_strip, a_strip].
+    The modulus bound uses |cos(x + i*z)| = sqrt(cosh^2(z) - sin^2(x)) <= cosh(z) and the
+    Fourier triangle inequality across the entire strip (no interval sqrt, zero NaN skips):
+      |V(u + i*y, v)| <= |c0| + sum_{(a,b)} |c2| * cosh(2pi |a| a_strip).
+    By V(u, v) = V(v, u) (asserted in orbit_members and build_potential_terms),
+    the identical positivity and modulus bounds hold for |Im v| <= a_strip."""
+    assert a_strip.is_finite() and a_strip.lower() >= 0
     old_prec = ctx.prec
     ctx.prec = 64
     try:
-        two_pi = arb(2) * arb.pi()
+        two_pi_l = arb(2) * arb.pi()
         c0_l = arb(c0)
         by_m = {}
         for a, b, c2 in paired:
@@ -474,36 +481,27 @@ def certify_strip_positivity_and_max(c0, paired, a_strip, pi):
                 a, b = -a, -b
             by_m.setdefault(a, []).append((b, arb(c2)))
         ms = sorted(m for m in by_m if m > 0)
-        k_tab = {m: two_pi * arb(m) for m in ms}
+        k_tab = {m: two_pi_l * arb(m) for m in ms}
         cosh_edge = {m: (k_tab[m] * a_strip).cosh() for m in ms}
-        sinh_edge = {m: (k_tab[m] * a_strip).sinh() for m in ms}
 
         def get_AB(vb):
             A0 = c0_l
             for b, c2 in by_m.get(0, []):
-                A0 += c2 * (two_pi * arb(b) * vb).cos()
+                A0 += c2 * (two_pi_l * arb(b) * vb).cos()
             AB = []
             for m in ms:
                 Am = arb(0); Bm = arb(0)
                 for b, c2 in by_m[m]:
-                    ang = two_pi * arb(b) * vb
+                    ang = two_pi_l * arb(b) * vb
                     Am += c2 * ang.cos()
                     Bm -= c2 * ang.sin()
                 AB.append((m, Am, Bm))
             return A0, AB
 
-        def eval_mod_edge(A0, AB, ub):
-            re_e = A0; im_e = arb(0)
-            for m, Am, Bm in AB:
-                ang = k_tab[m] * ub
-                cb = ang.cos(); sb = ang.sin()
-                re_e += cosh_edge[m] * (Am * cb + Bm * sb)
-                im_e -= sinh_edge[m] * (-Am * sb + Bm * cb)
-            return arb((re_e * re_e + im_e * im_e).sqrt().upper())
-
         def check_u_y(A0, AB, ub, yb, depth=0):
             um = arb(ub.mid()); du = arb(ub.rad())
             ym = arb(yb.mid()); dy = arb(yb.rad())
+            assert um.is_finite() and du.is_finite() and ym.is_finite() and dy.is_finite()
             val_m = A0; gu = arb(0); gy = arb(0)
             huu = arb(0); huy = arb(0); hyy = arb(0)
             for m, Am, Bm in AB:
@@ -523,6 +521,7 @@ def certify_strip_positivity_and_max(c0, paired, a_strip, pi):
                 hyy += km * km * abs(chb * tb)
                 huy += km * km * abs(shb * dtb)
             lb = val_m - abs(gu) * du - abs(gy) * dy - arb("0.5") * (huu * du * du + hyy * dy * dy) - huy * du * dy
+            assert lb.is_finite(), f"Non-finite strip Taylor bound at u_box={ub}, y_box={yb}"
             if lb.lower() > 0:
                 return True
             if depth >= 11:
@@ -549,34 +548,33 @@ def certify_strip_positivity_and_max(c0, paired, a_strip, pi):
                 for m, Am, Bm in AB:
                     ang = k_tab[m] * ub
                     s0 += (arb(1).union(cosh_edge[m])) * (Am * ang.cos() + Bm * ang.sin())
+                assert s0.is_finite(), f"Non-finite strip 0th-order bound at u_box={ub}, v_box={vb}"
                 if s0.lower() > 0:
                     continue
                 if not check_u_y(A0, AB, ub, y_all, 0):
                     ok = False
                     break
             if ok:
-                vm = arb(0)
-                for ub in u_init:
-                    mv = eval_mod_edge(A0, AB, ub)
-                    if mv.upper() > vm.upper():
-                        vm = mv
-                return vm
+                return True
             assert vdepth < 8, f"Strip positivity failed at v_box={vb}"
             vmid = arb(vb.mid())
-            m1 = check_v_box(arb(vb.lower()).union(vmid), vdepth + 1)
-            m2 = check_v_box(vmid.union(arb(vb.upper())), vdepth + 1)
-            return arb_max_ub(m1, m2)
+            assert vmid.is_finite(), f"Non-finite v midpoint at v_box={vb}"
+            assert check_v_box(arb(vb.lower()).union(vmid), vdepth + 1)
+            assert check_v_box(vmid.union(arb(vb.upper())), vdepth + 1)
+            return True
 
-        vmax = arb(0)
         for iv in range(32):
             vb = (arb(iv) / arb(64)).union(arb(iv + 1) / arb(64))
-            mv = check_v_box(vb, 0)
-            if mv.upper() > vmax.upper():
-                vmax = mv
-        res = arb(vmax.upper())
+            assert check_v_box(vb, 0)
     finally:
         ctx.prec = old_prec
-    return res
+
+    two_pi = arb(2) * pi
+    vmax_box = abs(c0)
+    for a, b, c2 in paired:
+        vmax_box += abs(c2) * (two_pi * arb(abs(a)) * a_strip).cosh()
+    assert vmax_box.is_finite() and vmax_box.upper() > 0, f"Non-finite strip modulus bound: {vmax_box}"
+    return arb(vmax_box.upper())
 
 def compute_V_grid_d6(c0, paired, N, pi):
     """Evaluate V(p/N, q/N) strictly in arb on D6 orbits of (Z/NZ)^2."""

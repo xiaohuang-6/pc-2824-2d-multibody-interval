@@ -27,26 +27,26 @@
   [certified] L^(1)_{1.165379,2} < L^cl_{1.165379,2} (ratio <= 0.99999967620)
 
 === Part 2 & 3: Certified periodic witnesses on [1.148, 1.165417] ===
-  [W1_11485] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=4.6003), grid N=144
+  [W1_11485] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=4.4822), grid N=144
   [W1_11485] [1.148, 1.149] m_sub=8 mid=1.1485: L_per/Lcl >= 1.006599134, L1/Lcl <= 1.006598357, margin >= 0.777 ppm
-  [W2_11497] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=4.4108), grid N=144
+  [W2_11497] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=4.3025), grid N=144
   [W2_11497] [1.149, 1.1505] m_sub=6 mid=1.14975: L_per/Lcl >= 1.006103904, L1/Lcl <= 1.006103215, margin >= 0.689 ppm
-  [W3_11515] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=4.1656), grid N=144
+  [W3_11515] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=4.0693), grid N=144
   [W3_11515] [1.1505, 1.1525] m_sub=6 mid=1.1515: L_per/Lcl >= 1.005412970, L1/Lcl <= 1.005411779, margin >= 1.191 ppm
-  [W4_1154] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=3.8779), grid N=144
+  [W4_1154] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=3.7867), grid N=144
   [W4_1154] [1.1525, 1.154] m_sub=6 mid=1.15325: L_per/Lcl >= 1.004723799, L1/Lcl <= 1.004722377, margin >= 1.423 ppm
   [W4_1154] [1.154, 1.1555] m_sub=6 mid=1.15475: L_per/Lcl >= 1.004135170, L1/Lcl <= 1.004133082, margin >= 2.089 ppm
-  [W5_1157] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=3.5909), grid N=144
+  [W5_1157] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=3.5132), grid N=144
   [W5_1157] [1.1555, 1.157] m_sub=5 mid=1.15625: L_per/Lcl >= 1.003547566, L1/Lcl <= 1.003545276, margin >= 2.290 ppm
   [W5_1157] [1.157, 1.1585] m_sub=5 mid=1.15775: L_per/Lcl >= 1.002962244, L1/Lcl <= 1.002958954, margin >= 3.291 ppm
-  [W6_1160] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=3.3244), grid N=144
+  [W6_1160] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=3.2528), grid N=144
   [W6_1160] [1.1585, 1.1615] m_sub=4 mid=1.16: L_per/Lcl >= 1.002085809, L1/Lcl <= 1.002082242, margin >= 3.568 ppm
-  [W7_11628] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=3.0726), grid N=144
+  [W7_11628] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=3.0065), grid N=144
   [W7_11628] [1.1615, 1.164] m_sub=4 mid=1.16275: L_per/Lcl >= 1.001021621, L1/Lcl <= 1.001015185, margin >= 6.436 ppm
-  [W8_11654] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=2.8283), grid N=144
+  [W8_11654] strip positivity certified on |Im u|,|Im v|<=0.03125 (|V|<=2.7726), grid N=144
   [W8_11654] [1.164, 1.1654] m_sub=4 mid=1.1647: L_per/Lcl >= 1.000270267, L1/Lcl <= 1.000261522, margin >= 8.745 ppm
   [W8_11654] [1.1654, 1.165417] m_sub=15 mid=1.1654085: L_per/Lcl >= 1.000003288, L1/Lcl <= 0.999988302, margin >= 14.987 ppm
 
   [spot] gamma=1.1654 (m_sub=6): L_per/Lcl >= 1.0000056893, L1/Lcl <= 0.9999915775
 
-SUMMARY_JSON: {"status": "PASS", "certified_interval": ["1.148", "1.165417"], "width": "0.017417", "witness_count": 8, "interval_count": 11, "l1_lt_lcl_at": "1.165379", "l1_1165379_over_lcl_ub": "0.99999967620", "gamma_11654_L_per_over_Lcl_lb": "1.0000056893", "gamma_11654_L1_over_Lcl_ub": "0.9999915775", "min_log_gap_L1_lb": "0.000000223634", "min_log_gap_cl_lb": "0.000000031560"}
+SUMMARY_JSON: {"status": "PASS", "certified_interval": ["1.148", "1.165417"], "width": "0.017417", "witness_count": 8, "interval_count": 11, "l1_lt_lcl_at": "1.165379", "l1_1165379_over_lcl_ub": "0.99999967620", "gamma_11654_L_per_over_Lcl_lb": "1.0000056893", "gamma_11654_L1_over_Lcl_ub": "0.9999915775", "min_log_gap_L1_lb": "0.000000223639", "min_log_gap_cl_lb": "0.000000031562"}

@@ -13,8 +13,8 @@ $$L_{\gamma,2} := \sup_{\substack{V \ge 0 \\ 0 < \int_{\mathbb{R}^2} V^{\gamma+1
 **Theorem 1.** *Let $\gamma \in [1.148, 1.165417]$. Then*
 $$L_{\gamma,2} > \max\!\bigl\{L^{(1)}_{\gamma,2},\; L^{\mathrm{cl}}_{\gamma,2}\bigr\}.$$
 *More precisely, using eight explicit rational $D_6$-symmetric triangular-lattice trigonometric potentials (`witnesses.json`) and fully rigorous `python-flint` (`arb`) ball arithmetic (`verify.py`):*
-1. *For every $\gamma \in [1.148, 1.165417]$, $L_{\gamma,2} > L^{(1)}_{\gamma,2}$, with certified global minimum $\log(L_{\gamma,2}/L^{(1)}_{\gamma,2}) \ge 0.000000223634$ and quantitative margins at every subinterval midpoint (Table 1 below).*
-2. *For every $\gamma \in [1.148, 1.165417]$, $L_{\gamma,2} > L^{\mathrm{cl}}_{\gamma,2}$ directly, with certified global minimum $\log(L_{\gamma,2}/L^{\mathrm{cl}}_{\gamma,2}) \ge 0.000000031560$. In particular, at $\gamma = 1.1654$ ($m_{\mathrm{sub}} = 6$), $L_{1.1654,2} / L^{\mathrm{cl}}_{1.1654,2} \ge 1.0000056893$ while $L^{(1)}_{1.1654,2} / L^{\mathrm{cl}}_{1.1654,2} \le 0.9999915775$.*
+1. *For every $\gamma \in [1.148, 1.165417]$, $L_{\gamma,2} > L^{(1)}_{\gamma,2}$, with certified global minimum $\log(L_{\gamma,2}/L^{(1)}_{\gamma,2}) \ge 0.000000223639$ and quantitative margins at every subinterval midpoint (Table 1 below).*
+2. *For every $\gamma \in [1.148, 1.165417]$, $L_{\gamma,2} > L^{\mathrm{cl}}_{\gamma,2}$ directly, with certified global minimum $\log(L_{\gamma,2}/L^{\mathrm{cl}}_{\gamma,2}) \ge 0.000000031562$. In particular, at $\gamma = 1.1654$ ($m_{\mathrm{sub}} = 6$), $L_{1.1654,2} / L^{\mathrm{cl}}_{1.1654,2} \ge 1.0000056893$ while $L^{(1)}_{1.1654,2} / L^{\mathrm{cl}}_{1.1654,2} \le 0.9999915775$.*
 3. *At $\gamma = 1.165379$ and $\gamma = 1.165417$, $L^{(1)}_{\gamma,2} / L^{\mathrm{cl}}_{\gamma,2} \le 0.99999967620 < 1$ and $\le 0.99998503063 < 1$, respectively. Since $\gamma \mapsto \log(L^{(1)}_{\gamma,2}/L^{\mathrm{cl}}_{\gamma,2})$ is convex (Lemma 1), it follows that $L^{(1)}_{\gamma,2} < L^{\mathrm{cl}}_{\gamma,2} < L_{\gamma,2}$ for every $\gamma \in [1.165379, 1.165417]$. (For every $\gamma \in [1.148, 1.165417]$, items 1 and 2 establish $L_{\gamma,2} > \max\{L^{(1)}_{\gamma,2}, L^{\mathrm{cl}}_{\gamma,2}\}$ directly without requiring any lower bound on $L^{(1)}_{\gamma,2}/L^{\mathrm{cl}}_{\gamma,2}$.)*
 
 The certified interval width is $1.165417 - 1.148 = 0.017417$, which is:
@@ -33,7 +33,7 @@ The certified interval width is $1.165417 - 1.148 = 0.017417$, which is:
 
 **Sources opened and cited:**
 1. R. L. Frank, D. Gontier, and M. Lewin, *The periodic Lieb–Thirring inequality*, `arXiv:2010.02981v2` (2020) — Eq. `(eq:LT_sc)`, Eq. `(eq:trace_unit_vol)`, Theorem 1.1 (`thm:LT_periodic`), and Section 3 Table 1 (numerical triangular-lattice critical value $1.165417$).
-2. R. L. Frank, D. Gontier, and M. Lewin, *Optimizers for the finite-rank Lieb–Thirring inequality*, `arXiv:2109.05984v2` (2021) — Theorem 4 (qualitative strict increase $L^{(2N)}_{\gamma,2} > L^{(N)}_{\gamma,2}$ for $\gamma > \max(0, 2-d/2) = 1$).
+2. R. L. Frank, D. Gontier, and M. Lewin, *Optimizers for the finite-rank Lieb–Thirring inequality*, `arXiv:2109.05984v2` (2021) — Section 1 (paragraph following Eq. (5), `eq:GNS`, optimizer characterization for $N=1$), Corollary 2 (`cor:existence`), Theorem 3 (`thm:equation`), and Theorem 4 (`thm:existence`: qualitative strict increase $L^{(2N)}_{\gamma,2} > L^{(N)}_{\gamma,2}$ for $\gamma > \max(0, 2-d/2) = 1$).
 3. R. L. Frank, *The Lieb–Thirring inequalities: Recent results and open problems*, `arXiv:2007.09326v1` (2020) — background and known bounds.
 4. L. Read and M. R. Schulz, *The sharp one-dimensional Lieb–Thirring inequality for the sum of eigenvalues*, `arXiv:2609.10478v2` (2026) — Theorem 2 ($L_{1,d} \le \frac{2}{\sqrt{3}} L^{\mathrm{cl}}_{1,d}$, carried to $1 < \gamma < 3/2$ by Aizenman–Lieb monotonicity).
 5. M. Baur, *On the blow-up of the one-particle Lieb–Thirring constant in dimension two*, `arXiv:2611.21347v1` (2026) — context on the 2D radial ground-state equation.
@@ -63,10 +63,30 @@ over $\lambda > 0$ gives the unique minimizer $\lambda_*^2 = \frac{2-\beta}{\bet
 $$\frac{2}{2-\beta}\,\lambda_*^\beta A = (\gamma+1)\gamma^{-\gamma/(\gamma+1)} \frac{A^{1/(\gamma+1)} B^{\gamma/(\gamma+1)}}{\|u\|_b^2}.$$
 Hence
 $$\|V\|_{\gamma+1} \ge (\gamma+1)\gamma^{-\gamma/(\gamma+1)} \left(\frac{A^s B}{\|u\|_b^b}\right)^{\gamma/(\gamma+1)} \ge (\gamma+1)\gamma^{-\gamma/(\gamma+1)}\,C_{\mathrm{GN}}(\gamma)^{\gamma/(\gamma+1)}.$$
-Raising both sides to the power $\gamma + 1$ yields $\int_{\mathbb{R}^2} V^{\gamma+1} \ge \frac{(\gamma+1)^{\gamma+1}}{\gamma^\gamma} C_{\mathrm{GN}}(\gamma)^\gamma$, so $L^{(1)}_{\gamma,2} \le \frac{\gamma^\gamma}{(\gamma+1)^{\gamma+1}} C_{\mathrm{GN}}(\gamma)^{-\gamma}$.
+Raising both sides to the power $\gamma + 1$ yields $\int_{\mathbb{R}^2} V^{\gamma+1} \ge \frac{(\gamma+1)^{\gamma+1}}{\gamma^\gamma} C_{\mathrm{GN}}(\gamma)^\gamma$, so $L^{(1)}_{\gamma,2} \le \frac{\gamma^\gamma}{(\gamma+1)^{\gamma+1}} C_{\mathrm{GN}}(\gamma)^{-\gamma}$ (equality is proved in (2)).
 
-(2) Let $Q_\gamma$ be the unique positive radial vanishing solution of $-\Delta Q + Q = Q^p$ in $\mathbb{R}^2$ (Kwong 1989, Theorem 1), and put $M := \int_{\mathbb{R}^2} Q_\gamma^b\,dx = 2\pi I(\gamma)$. Testing the PDE against $Q_\gamma$ gives $\|\nabla Q_\gamma\|_2^2 + \|Q_\gamma\|_2^2 = M$. Differentiating the action $\mathcal{A}(Q_\gamma(t\cdot)) = \frac{1}{2}\|\nabla Q_\gamma\|_2^2 + \frac{t^{-2}}{2}\|Q_\gamma\|_2^2 - \frac{t^{-2}}{b} M$ at $t=1$ (Pohozaev identity) yields $\|Q_\gamma\|_2^2 = \frac{2}{b} M = \frac{\gamma}{\gamma+1} M$, and hence $\|\nabla Q_\gamma\|_2^2 = \frac{1}{\gamma+1} M$. Choosing $V = Q_\gamma^{p-1} = Q_\gamma^{2/\gamma}$ gives $\lambda_1(-\Delta - V) = -1$ (since $Q_\gamma > 0$ satisfies $(-\Delta - V) Q_\gamma = -Q_\gamma$) and $\int_{\mathbb{R}^2} V^{\gamma+1} = M$, so
-$$\frac{1}{M} \le L^{(1)}_{\gamma,2} \le \frac{\gamma^\gamma}{(\gamma+1)^{\gamma+1}}\,C_{\mathrm{GN}}(\gamma)^{-\gamma} \le \frac{\gamma^\gamma}{(\gamma+1)^{\gamma+1}} \left(\frac{\left(\frac{1}{\gamma+1} M\right)^s \left(\frac{\gamma}{\gamma+1} M\right)}{M}\right)^{-\gamma} = \frac{1}{M}.$$
+(2) First we show that $C_{\mathrm{GN}}(\gamma) \in (0, \infty)$ is attained and that, after rescaling, the unique positive radial vanishing solution $Q_\gamma$ of $-\Delta Q + Q = Q^p$ attains it (this also agrees with the $N=1$ optimizer characterization in Frank–Gontier–Lewin, `arXiv:2109.05984v2`, Section 1 following Eq. (5), `eq:GNS`, together with Corollary 2 and Theorem 3).
+
+*Positivity of $C_{\mathrm{GN}}(\gamma)$:* For any $u \in C_c^\infty(\mathbb{R}^2, \mathbb{C})$ and integer $m \ge 2$, $|\partial_1(|u|^m)| \le m |u|^{m-1} |\partial_1 u|$ pointwise; averaging $|u(x_1, x_2)|^m = \int_{-\infty}^{x_1} \partial_1(|u|^m)\,dt$ and $|u(x_1, x_2)|^m = -\int_{x_1}^\infty \partial_1(|u|^m)\,dt$ yields $|u(x_1, x_2)|^m \le \frac{m}{2}\int_{\mathbb{R}} |u(t, x_2)|^{m-1}|\partial_1 u(t, x_2)|\,dt$, and symmetrically in $x_2$. Integrating the product over $\mathbb{R}^2$ and applying Cauchy–Schwarz and AM–GM gives $\|u\|_{2m}^{2m} \le \frac{m^2}{4}\|u\|_{2m-2}^{2m-2}\|\partial_1 u\|_2\|\partial_2 u\|_2 \le \frac{m^2}{8}\|u\|_{2m-2}^{2m-2}\|\nabla u\|_2^2$. By induction, $\|u\|_{2k}^{2k} \le \frac{(k!)^2}{8^{k-1}}\|u\|_2^2\|\nabla u\|_2^{2(k-1)}$ for every integer $k \ge 2$. Choosing an integer $k > b/2$ and applying Hölder's inequality with $\eta = \frac{b-2}{2k-2} = \frac{s}{k-1} \in (0, 1)$ gives
+$$\int_{\mathbb{R}^2} |u|^b \le \left(\int_{\mathbb{R}^2} |u|^2\right)^{1-\eta}\left(\int_{\mathbb{R}^2} |u|^{2k}\right)^\eta \le \left(\frac{(k!)^2}{8^{k-1}}\right)^\eta \|u\|_2^2\,\|\nabla u\|_2^{2s},$$
+which extends to all $u \in H^1(\mathbb{R}^2)$ by density of $C_c^\infty(\mathbb{R}^2)$ (and Fatou's lemma), proving $C_{\mathrm{GN}}(\gamma) > 0$ and the continuous embedding $H^1(\mathbb{R}^2) \hookrightarrow L^q(\mathbb{R}^2)$ for all $q \in [2, \infty)$.
+
+*Attainment and identification with $Q_\gamma$:* Write $\mathcal{Q}(u) := \|\nabla u\|_2^{2s}\|u\|_2^2 / \|u\|_b^b$, and let $(u_n) \subset H^1(\mathbb{R}^2)\setminus\{0\}$ be a minimizing sequence with $\mathcal{Q}(u_n) \to C_{\mathrm{GN}}(\gamma)$. Replacing each $u_n$ by its Schwarz symmetric decreasing rearrangement $u_n^* \ge 0$ preserves $\|u_n^*\|_2 = \|u_n\|_2$ and $\|u_n^*\|_b = \|u_n\|_b$ and does not increase $\|\nabla u_n^*\|_2$ (Pólya–Szegő inequality), so we may take $u_n \ge 0$ radial and nonincreasing. Note that $\mathcal{Q}$ is invariant under both $u \mapsto \alpha u$ ($\alpha > 0$) and $u \mapsto u(\lambda\cdot)$ ($\lambda > 0$): under $u_\lambda(x) = u(\lambda x)$, $\|\nabla u_\lambda\|_2^2 = \|\nabla u\|_2^2$, $\|u_\lambda\|_2^2 = \lambda^{-2}\|u\|_2^2$, and $\|u_\lambda\|_b^b = \lambda^{-2}\|u\|_b^b$. Since $\|\nabla u_n\|_2 > 0$ (no nonzero constant lies in $L^2(\mathbb{R}^2)$), setting $\lambda_n = \|u_n\|_2/\|\nabla u_n\|_2$ and then dividing by $\|u_n\|_2$ normalizes $\|u_n\|_2 = \|\nabla u_n\|_2 = 1$ for every $n$, with $\|u_n\|_b^b = \mathcal{Q}(u_n)^{-1} \to C_{\mathrm{GN}}(\gamma)^{-1} \in (0, \infty)$.
+
+Because $(u_n)$ is bounded in $H^1(\mathbb{R}^2)$, by reflexivity, Rellich–Kondrachov compactness on balls ($H^1(B_R) \hookrightarrow\hookrightarrow L^b(B_R)$ in 2D for all $b < \infty$), and a diagonal extraction over $R \in \mathbb{N}$, a subsequence satisfies $u_n \rightharpoonup u$ weakly in $H^1(\mathbb{R}^2)$, strongly in $L^b(B_R)$ for every $R > 0$, and pointwise a.e., where $u \ge 0$ is radial and nonincreasing. For every $r > 0$, monotonicity gives $1 = \|u_n\|_2^2 \ge \int_{B_r} u_n^2\,dx \ge \pi r^2 u_n(r)^2$, hence $0 \le u_n(x) \le (\sqrt{\pi}\,R)^{-1}$ for $|x| \ge R$. Since $b > 2$,
+$$\int_{|x| \ge R} u_n(x)^b\,dx \le (\sqrt{\pi}\,R)^{-(b-2)} \int_{|x| \ge R} u_n(x)^2\,dx \le (\sqrt{\pi}\,R)^{-(b-2)},$$
+and Fatou's lemma yields the same tail bound for $u$. Thus $\bigl|\int_{\mathbb{R}^2} u_n^b - \int_{\mathbb{R}^2} u^b\bigr| \le \bigl|\int_{B_R}(u_n^b - u^b)\bigr| + 2(\sqrt{\pi}\,R)^{-(b-2)}$; letting $n \to \infty$ and then $R \to \infty$ yields $\|u\|_b^b = C_{\mathrm{GN}}(\gamma)^{-1} > 0$, so $u \not\equiv 0$. By weak lower semicontinuity, $\|\nabla u\|_2 \le 1$ and $\|u\|_2 \le 1$, so
+$$C_{\mathrm{GN}}(\gamma) \le \frac{\|\nabla u\|_2^{2s}\,\|u\|_2^2}{\|u\|_b^b} \le \frac{1}{\|u\|_b^b} = C_{\mathrm{GN}}(\gamma).$$
+Hence all inequalities are equalities: $u$ attains $C_{\mathrm{GN}}(\gamma)$ with $\|\nabla u\|_2 = \|u\|_2 = 1$ and $\|u\|_b^b = C_{\mathrm{GN}}(\gamma)^{-1}$.
+
+For any $\varphi \in C_c^\infty(\mathbb{R}^2)$, since $b > 2$ and $u, \varphi \in L^b(\mathbb{R}^2)$, differentiating $\log\mathcal{Q}(u + t\varphi)$ at $t = 0$ (justified by dominated convergence via Hölder's inequality) gives the weak Euler–Lagrange equation
+$$s \int_{\mathbb{R}^2} \nabla u \cdot \nabla \varphi + \int_{\mathbb{R}^2} u \varphi = \frac{b}{2} C_{\mathrm{GN}}(\gamma) \int_{\mathbb{R}^2} u^p \varphi.$$
+Define $Q(x) := \kappa\,u(\sqrt{s}\,x)$ with $\kappa := \bigl(\frac{b}{2} C_{\mathrm{GN}}(\gamma)\bigr)^{1/(p-1)} > 0$. Then $Q \in H^1(\mathbb{R}^2)$ is nonnegative, radial, nonincreasing, not identically zero, satisfies $\mathcal{Q}(Q) = \mathcal{Q}(u) = C_{\mathrm{GN}}(\gamma)$ by scale invariance, and weakly solves $-\Delta Q + Q = Q^p$ in $\mathbb{R}^2$. Since $Q \in H^1(\mathbb{R}^2) \hookrightarrow L^{2p}(\mathbb{R}^2)$, we have $Q^p \in L^2(\mathbb{R}^2)$, so $(1 + |\xi|^2)\hat{Q} = \widehat{Q^p} \in L^2(\mathbb{R}^2)$ and hence $Q \in H^2(\mathbb{R}^2)$. For any $\alpha \in (0, 1)$, $(1 + |\xi|^2)^{-2}(1 + |\xi|^{2\alpha}) \in L^1(\mathbb{R}^2)$, so Cauchy–Schwarz gives $(1 + |\xi|^\alpha)\hat{Q} \in L^1(\mathbb{R}^2)$; by Fourier inversion and the Riemann–Lebesgue lemma, $Q \in C_0(\mathbb{R}^2) \cap C^{0,\alpha}(\mathbb{R}^2)$ is bounded, continuous, and vanishes as $|x| \to \infty$. Since $p = 1 + 2/\gamma > 1$, $t \mapsto t^p$ is $C^1$ (hence locally Lipschitz on $[0, \|Q\|_\infty]$), giving $Q^p \in C^{0,\alpha}_{\mathrm{loc}}(\mathbb{R}^2)$, so interior Schauder regularity implies $Q \in C^{2,\alpha}_{\mathrm{loc}}(\mathbb{R}^2)$. As $(\Delta - 1)(-Q) = Q^p \ge 0$ with $-Q \le 0$ and $-Q \not\equiv 0$, Hopf's strong maximum principle forces $Q(x) > 0$ for all $x \in \mathbb{R}^2$. By Kwong (1989, Theorem 1), $Q = Q_\gamma$ is the unique positive radial vanishing solution of $-\Delta Q + Q = Q^p$ in $\mathbb{R}^2$.
+
+Putting $M := \int_{\mathbb{R}^2} Q_\gamma^b\,dx = 2\pi I(\gamma)$, direct substitution using $\|u\|_2 = \|\nabla u\|_2 = 1$, $s = 1/\gamma$, $\frac{b}{2} = \frac{\gamma+1}{\gamma}$, and $\kappa^{p-1} = \frac{b}{2} C_{\mathrm{GN}}(\gamma)$ gives $\|\nabla Q_\gamma\|_2^2 = \kappa^2$, $\|Q_\gamma\|_2^2 = \kappa^2 \gamma$, and $M = \kappa^{p+1} s^{-1} \|u\|_b^b = \kappa^2 (\gamma + 1)$, so $\|\nabla Q_\gamma\|_2^2 = \frac{1}{\gamma+1} M$ and $\|Q_\gamma\|_2^2 = \frac{\gamma}{\gamma+1} M$ (matching the Pohozaev identity). Because $Q_\gamma$ attains $C_{\mathrm{GN}}(\gamma)$,
+$$C_{\mathrm{GN}}(\gamma) = \frac{\|\nabla Q_\gamma\|_2^{2s}\,\|Q_\gamma\|_2^2}{\|Q_\gamma\|_b^b} = \frac{\left(\frac{1}{\gamma+1} M\right)^s \left(\frac{\gamma}{\gamma+1} M\right)}{M} = \frac{\gamma}{(\gamma+1)^{1+1/\gamma}}\bigl(2\pi I(\gamma)\bigr)^{1/\gamma}.$$
+Finally, choosing the nonnegative trial potential $V = Q_\gamma^{p-1} = Q_\gamma^{2/\gamma} \in L^{\gamma+1}(\mathbb{R}^2)$ yields $\int_{\mathbb{R}^2} V^{\gamma+1} = M$ and $\lambda_1(-\Delta - V) \le \langle Q_\gamma, (-\Delta - V)Q_\gamma\rangle / \|Q_\gamma\|_2^2 = -1$ (in fact $\lambda_1(-\Delta - V) = -1$ since $Q_\gamma > 0$), so combining with (1) and the exact expression for $C_{\mathrm{GN}}(\gamma)$ gives
+$$\frac{1}{M} \le \frac{(-\lambda_1(-\Delta - V))_+^\gamma}{\int_{\mathbb{R}^2} V^{\gamma+1}} \le L^{(1)}_{\gamma,2} \le \frac{\gamma^\gamma}{(\gamma+1)^{\gamma+1}}\,C_{\mathrm{GN}}(\gamma)^{-\gamma} = \frac{\gamma^\gamma}{(\gamma+1)^{\gamma+1}}\left(\frac{\gamma}{(\gamma+1)^{1+1/\gamma}}\,M^{1/\gamma}\right)^{-\gamma} = \frac{1}{M}.$$
 Thus all inequalities are equalities: $L^{(1)}_{\gamma,2} = \frac{1}{2\pi I(\gamma)}$, $C_{\mathrm{GN}}(\gamma) = \frac{\gamma}{(\gamma+1)^{1+1/\gamma}}(2\pi I(\gamma))^{1/\gamma}$, and
 $$\frac{L^{(1)}_{\gamma,2}}{L^{\mathrm{cl}}_{\gamma,2}} = \frac{4\pi(\gamma+1)}{2\pi I(\gamma)} = \frac{2(\gamma+1)}{I(\gamma)}.$$
 
@@ -109,10 +129,12 @@ where $B(\gamma) := \iint_{[0,1]^2} \bigl(-\varepsilon_1(s\mathbf{b}_1 + t\mathb
 
 ### Lemma 4 (Analytic-Strip Quadrature Upper Bound on $D(\gamma)$)
 Grouping terms by $m = |a|$ (at most 10 modes $m \in \{0, \dots, 9\}$), we write
-$$\operatorname{Re} V(u + iy, v) = A_0(v) + \sum_{m \ge 1} \cosh(2\pi m y)\bigl(A_m(v)\cos(2\pi m u) + B_m(v)\sin(2\pi m u)\bigr),$$
-$$\operatorname{Im} V(u + iy, v) = \sum_{m \ge 1} \sinh(2\pi m y)\bigl(-A_m(v)\sin(2\pi m u) + B_m(v)\cos(2\pi m u)\bigr).$$
-(In `verify.py`, line 501 accumulates $-\operatorname{Im} V$ and then squares it, leaving $|V|^2 = (\operatorname{Re} V)^2 + (\operatorname{Im} V)^2$ identically unchanged.)
-Using adaptive 2nd-order centered Taylor interval bounds on $(u, v, y) \in [0, 1] \times [0, 1/2] \times [0, a]$ with $a = 1/32$ (which covers $[0, 1]^2 \times [-a, a]$ by $V(1-u, 1-v) = V(u, v)$ and evenness of $\cosh$), `verify.py` certifies $\operatorname{Re} V(u + iy, v) > 0$ on the entire closed strip and computes $V_{\max} \ge \sup_{|\operatorname{Im} u| = a} |V(u, v)|$. By symmetry $V(u, v) = V(v, u)$, the identical bounds hold for $|\operatorname{Im} v| \le a$. Because $\operatorname{Re} V > 0$, the principal branch $f(u, v) := V(u, v)^{\gamma+1}$ is holomorphic on each strip with $|f| \le M := V_{\max}^{\gamma+1}$ (maximum modulus principle).
+$$\operatorname{Re} V(u + iy, v) = A_0(v) + \sum_{m \ge 1} \cosh(2\pi m y)\bigl(A_m(v)\cos(2\pi m u) + B_m(v)\sin(2\pi m u)\bigr).$$
+Using adaptive 2nd-order centered Taylor interval bounds on $(u, v, y) \in [0, 1] \times [0, 1/2] \times [0, a]$ with $a = 1/32$ (which covers $[0, 1]^2 \times [-a, a]$ by $V(1-u, 1-v) = V(u, v)$, conjugation symmetry $\operatorname{Re} V(u - iy, v) = \operatorname{Re} V(u + iy, v)$, and evenness of $\cosh$), `verify.py` certifies $\operatorname{Re} V(u + iy, v) > 0$ on the entire closed strip with explicit `arb.is_finite()` checks at every subdivision (zero `NaN`, infinite, or skipped enclosures). To bound $|V(u + iy, v)|$ rigorously over the entire strip $|\operatorname{Im} u| \le a$, observe that for all real $x, z$,
+$$|\cos(x + iz)|^2 = \cos^2 x \cosh^2 z + \sin^2 x \sinh^2 z = \cosh^2 z - \sin^2 x \le \cosh^2 z,$$
+so $|\cos(x + iz)| \le \cosh z$. Applying the Fourier triangle inequality to $V(u, v) = c_0 + \sum_{(a', b', c_2)} c_2 \cos(2\pi(a'u + b'v))$ yields, for all $(u, v) \in \mathbb{R}^2$ and all $|y| \le a$,
+$$|V(u + iy, v)| \le |c_0| + \sum_{(a', b', c_2)} |c_2|\,\cosh(2\pi |a'| a) =: V_{\max}$$
+(evaluated directly in 192-bit `flint.arb` arithmetic with `is_finite()` assertion; since every witness Fourier coefficient in `witnesses.json` is positive, this bound is sharp and attained at $u = v = 0$, $y = \pm a$). By symmetry $V(u, v) = V(v, u)$ (explicitly asserted in `orbit_members` and `build_potential_terms`), the identical positivity and modulus bounds hold for $|\operatorname{Im} v| \le a$. Because $\operatorname{Re} V > 0$, the principal branch $f(u, v) := V(u, v)^{\gamma+1}$ is holomorphic on each strip and satisfies $|f| = |V|^{\gamma+1} \le M := V_{\max}^{\gamma+1}$ everywhere on the closed strip.
 
 By the Fourier-aliasing bound for analytic periodic functions (Trefethen & Weideman 2014: $|\hat{g}_m| \le M e^{-2\pi |m| a}$, so $\bigl|\frac{1}{N}\sum_{p=0}^{N-1} g(p/N) - \int_0^1 g\bigr| \le \frac{2M}{e^{2\pi a N} - 1}$), telescoping in $u$ and $v$ with $N = 144$ ($2\pi a N = 9\pi$, $e^{-9\pi} \approx 5.25 \times 10^{-13}$) gives
 $$D(\gamma) \le \frac{1}{N^2}\sum_{p,q=0}^{N-1} V(p/N, q/N)^{\gamma+1} + \frac{4 V_{\max}^{\gamma+1}}{e^{2\pi a N} - 1}.$$
@@ -150,23 +172,23 @@ Similarly, comparing against $L^{\mathrm{cl}}_{\gamma,2}$ gives $\log(L_{\gamma,
 
 ## 4. Certified Numerical Results
 
-All values below are reproduced verbatim from `check_output.txt` (`python3 -B verify.py`, exit code `0`, runtime `695.21s`). Every lower bound is rounded strictly downward (`fmt_lb`) and every upper bound strictly upward (`fmt_ub`).
+All values below are reproduced verbatim from `check_output.txt` (`python3 -B verify.py`, exit code `0`, runtime `662.67s`). Every lower bound is rounded strictly downward (`fmt_lb`) and every upper bound strictly upward (`fmt_ub`).
 
 ### Table 1: Certified Periodic Witnesses Covering $[1.148, 1.165417]$ (11 Intervals, 8 Potentials)
 
 | Witness | $R_{\mathrm{basis}}$ | Strip $V_{\max}$ ($\le$) | Interval $[a, b]$ | $m_{\mathrm{sub}}$ | Midpoint $\gamma_0$ | $L_{\mathrm{per}}/L^{\mathrm{cl}}$ ($\ge$) | $L^{(1)}/L^{\mathrm{cl}}$ ($\le$) | Margin at $\gamma_0$ ($\ge$) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `W1_11485` | 9.0 | 4.6003 | `[1.148, 1.149]` | 8 | 1.1485 | 1.006599134 | 1.006598357 | +0.777 ppm |
-| `W2_11497` | 8.5 | 4.4108 | `[1.149, 1.1505]` | 6 | 1.14975 | 1.006103904 | 1.006103215 | +0.689 ppm |
-| `W3_11515` | 8.5 | 4.1656 | `[1.1505, 1.1525]` | 6 | 1.1515 | 1.005412970 | 1.005411779 | +1.191 ppm |
-| `W4_1154` | 8.0 | 3.8779 | `[1.1525, 1.154]` | 6 | 1.15325 | 1.004723799 | 1.004722377 | +1.423 ppm |
-| `W4_1154` | 8.0 | 3.8779 | `[1.154, 1.1555]` | 6 | 1.15475 | 1.004135170 | 1.004133082 | +2.089 ppm |
-| `W5_1157` | 8.0 | 3.5909 | `[1.1555, 1.157]` | 5 | 1.15625 | 1.003547566 | 1.003545276 | +2.290 ppm |
-| `W5_1157` | 8.0 | 3.5909 | `[1.157, 1.1585]` | 5 | 1.15775 | 1.002962244 | 1.002958954 | +3.291 ppm |
-| `W6_1160` | 8.0 | 3.3244 | `[1.1585, 1.1615]` | 4 | 1.16 | 1.002085809 | 1.002082242 | +3.568 ppm |
-| `W7_11628` | 8.0 | 3.0726 | `[1.1615, 1.164]` | 4 | 1.16275 | 1.001021621 | 1.001015185 | +6.436 ppm |
-| `W8_11654` | 8.0 | 2.8283 | `[1.164, 1.1654]` | 4 | 1.1647 | 1.000270267 | 1.000261522 | +8.745 ppm |
-| `W8_11654` | 8.0 | 2.8283 | `[1.1654, 1.165417]` | 15 | 1.1654085 | 1.000003288 | 0.999988302 | +14.987 ppm |
+| `W1_11485` | 9.0 | 4.4822 | `[1.148, 1.149]` | 8 | 1.1485 | 1.006599134 | 1.006598357 | +0.777 ppm |
+| `W2_11497` | 8.5 | 4.3025 | `[1.149, 1.1505]` | 6 | 1.14975 | 1.006103904 | 1.006103215 | +0.689 ppm |
+| `W3_11515` | 8.5 | 4.0693 | `[1.1505, 1.1525]` | 6 | 1.1515 | 1.005412970 | 1.005411779 | +1.191 ppm |
+| `W4_1154` | 8.0 | 3.7867 | `[1.1525, 1.154]` | 6 | 1.15325 | 1.004723799 | 1.004722377 | +1.423 ppm |
+| `W4_1154` | 8.0 | 3.7867 | `[1.154, 1.1555]` | 6 | 1.15475 | 1.004135170 | 1.004133082 | +2.089 ppm |
+| `W5_1157` | 8.0 | 3.5132 | `[1.1555, 1.157]` | 5 | 1.15625 | 1.003547566 | 1.003545276 | +2.290 ppm |
+| `W5_1157` | 8.0 | 3.5132 | `[1.157, 1.1585]` | 5 | 1.15775 | 1.002962244 | 1.002958954 | +3.291 ppm |
+| `W6_1160` | 8.0 | 3.2528 | `[1.1585, 1.1615]` | 4 | 1.16 | 1.002085809 | 1.002082242 | +3.568 ppm |
+| `W7_11628` | 8.0 | 3.0065 | `[1.1615, 1.164]` | 4 | 1.16275 | 1.001021621 | 1.001015185 | +6.436 ppm |
+| `W8_11654` | 8.0 | 2.7726 | `[1.164, 1.1654]` | 4 | 1.1647 | 1.000270267 | 1.000261522 | +8.745 ppm |
+| `W8_11654` | 8.0 | 2.7726 | `[1.1654, 1.165417]` | 15 | 1.1654085 | 1.000003288 | 0.999988302 | +14.987 ppm |
 
 (Margins are computed from unrounded `arb` differences before conservative downward rounding, so they can be `0.001 ppm` tighter than the difference of the displayed 9-digit bounds.)
 
@@ -181,8 +203,8 @@ All values below are reproduced verbatim from `check_output.txt` (`python3 -B ve
 | 1.165417 | 4.33089883084 | 0.99998503063 | Right endpoint of certified interval |
 
 **Global certified log-gaps across all 22 half-intervals covering $[1.148, 1.165417]$:**
-- $\min_{\gamma \in [1.148, 1.165417]} \log(L_{\gamma,2}/L^{(1)}_{\gamma,2}) \ge 0.000000223634$
-- $\min_{\gamma \in [1.148, 1.165417]} \log(L_{\gamma,2}/L^{\mathrm{cl}}_{\gamma,2}) \ge 0.000000031560$
+- $\min_{\gamma \in [1.148, 1.165417]} \log(L_{\gamma,2}/L^{(1)}_{\gamma,2}) \ge 0.000000223639$
+- $\min_{\gamma \in [1.148, 1.165417]} \log(L_{\gamma,2}/L^{\mathrm{cl}}_{\gamma,2}) \ge 0.000000031562$
 
 ---
 
